@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derby Days — 5v5 Soccer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <header id="hud">
+    <div class="team home"><span class="dot"></span><span id="homeName">Harbor Rovers</span></div>
+    <div id="scorebox">
+      <span id="homeScore">0</span><span class="dash">–</span><span id="awayScore">0</span>
+      <span id="clock">90:00</span>
+    </div>
+    <div class="team away"><span id="awayName">Cinder Foxes</span><span class="dot"></span></div>
+  </header>
+  <div id="subhud">
+    <span id="statShots">Shots 0–0</span>
+    <span id="statTarget">On target 0–0</span>
+    <span id="possBar"><i id="possHome"></i><b id="possText">Possession 50%–50%</b></span>
+    <span id="statTactic">Tactic: Balanced</span>
+    <span id="statStadium">Meadow Park</span>
+  </div>
+  <div id="stage">
+    <canvas id="pitch" width="960" height="600"></canvas>
+    <div id="banner" class="hidden"></div>
+    <div id="title" class="panel">
+      <h1>DERBY DAYS</h1>
+      <p class="tag">5-a-side soccer &middot; 90-second matches &middot; one derby, one winner</p>
+      <div class="pick">
+        <label>Tactic
+          <select id="tacticSel">
+            <option value="balanced">Balanced (2–2)</option>
+            <option value="attacking">Attacking (1–3)</option>
+            <option value="defensive">Defensive (3–1)</option>
+            <option value="counter">Counter (2–2 deep)</option>
+          </select>
+        </label>
+        <label>Stadium
+          <select id="stadiumSel">
+            <option value="meadow">Meadow Park — day</option>
+            <option value="floodlit">Floodlit Bowl — night</option>
+            <option value="sunset">Sunset Clay — dusk</option>
+          </select>
+        </label>
+      </div>
+      <button id="kickoffBtn">KICK OFF</button>
+      <p class="controls">Move: <b>WASD / arrows</b> &nbsp;·&nbsp; Pass: <b>X / K</b> &nbsp;·&nbsp; Shoot: <b>Space / J</b> or <b>click</b> toward the mouse &nbsp;·&nbsp; Switch player: automatic (nearest to the ball) &nbsp;·&nbsp; Restart: <b>R</b></p>
+      <p class="fine">First to the most goals in 90 seconds wins the derby. The crowd remembers.</p>
+    </div>
+    <div id="fulltime" class="panel hidden">
+      <h1 id="ftTitle">FULL TIME</h1>
+      <p id="ftScore" class="big">0 – 0</p>
+      <p id="ftLine"></p>
+      <p id="ftStats"></p>
+      <button id="againBtn">PLAY AGAIN (R)</button>
+      <p class="fine">Press R or click the button for another derby.</p>
+    </div>
+  </div>
+  <footer id="feed"><span id="feedText">Welcome to Derby Days. Kick off to start the 90-second derby.</span></footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
